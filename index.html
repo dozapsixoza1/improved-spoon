@@ -3,238 +3,480 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>TRINITY ONLINE — Твой мир в телефоне</title>
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&display=swap" rel="stylesheet">
+    <title>TRINITY ONLINE — Role Play Mobile</title>
+    <meta name="description" content="Trinity Role Play Mobile — лучший мобильный RP-проект. Огромный открытый мир, сотни машин, работа, недвижимость и тысячи игроков онлайн!">
+
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@600;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+
+    <!-- AOS Animation -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <!-- Swiper Slider -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"/>
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
     <style>
         :root {
-            --primary-yellow: #ffcc00;
-            --bg-dark: #1a1a2e;
-            --card-bg: #252545;
-            --text-white: #ffffff;
+            --bg-primary: #1b1b2f;
+            --bg-secondary: #252545;
+            --accent: #f2c94c;
+            --text: #ffffff;
+            --text-muted: #cccccc;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
         }
 
         body {
-            margin: 0;
-            padding: 0;
-            font-family: 'Montserrat', sans-serif;
-            background-color: var(--bg-dark);
-            color: var(--text-white);
+            font-family: 'Roboto', sans-serif;
+            background-color: var(--bg-primary);
+            color: var(--text);
             line-height: 1.6;
             overflow-x: hidden;
         }
 
-        /* Хедер и главная секция */
-        .hero {
-            padding: 40px 20px;
-            text-align: center;
-            background: linear-gradient(180deg, rgba(26,26,46,0.8) 0%, rgba(26,26,46,1) 100%), 
-                        url('https://images.unsplash.com/photo-1614850523296-d8c1af93d400?auto=format&fit=crop&q=80') center/cover;
-            min-height: 80vh;
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* Navigation */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(27, 27, 47, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            padding: 15px 20px;
+            transition: 0.3s;
+        }
+
+        header.scrolled {
+            padding: 10px 20px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+        }
+
+        nav {
+            max-width: 1200px;
+            margin: 0 auto;
             display: flex;
-            flex-direction: column;
+            justify-content: space-between;
             align-items: center;
-            justify-content: center;
         }
 
         .logo {
-            font-size: 3rem;
-            font-weight: 900;
-            letter-spacing: -2px;
-            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            font-family: 'Oswald', sans-serif;
+            font-size: 28px;
         }
 
-        .logo span {
-            display: inline-block;
-            border: 4px solid var(--text-white);
-            padding: 0 15px;
+        .logo-icon {
+            border: 3px solid white;
+            padding: 0 12px;
             margin-right: 10px;
+            font-size: 36px;
         }
 
-        .sub-logo {
-            color: var(--primary-yellow);
-            font-weight: 700;
-            letter-spacing: 5px;
+        .nav-links a {
+            margin-left: 30px;
+            text-transform: uppercase;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent);
+        }
+
+        /* Hero */
+        .hero {
+            height: 100vh;
+            min-height: 700px;
+            background: linear-gradient(to bottom, rgba(27,27,47,0.7), var(--bg-primary)),
+                        url('https://i.ibb.co/L6S9D5K/bg-top.jpg') center/cover no-repeat;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 20px;
+        }
+
+        .hero h1 {
+            font-family: 'Oswald', sans-serif;
+            font-size: clamp(48px, 8vw, 100px);
+            text-transform: uppercase;
+            line-height: 1;
             margin-bottom: 30px;
         }
 
-        h1 {
-            font-size: 2.5rem;
-            text-transform: uppercase;
+        .hero .subtitle {
+            font-size: 24px;
             margin-bottom: 40px;
-            max-width: 600px;
+            opacity: 0.9;
         }
 
-        /* Кнопка скачивания */
-        .download-container {
-            margin-top: 20px;
-        }
-
-        .btn-apk {
-            background-color: #f5f5f5;
+        .btn-download {
+            background: var(--accent);
             color: #000;
-            padding: 20px 50px;
-            border-radius: 10px;
-            text-decoration: none;
-            font-weight: 900;
-            display: inline-flex;
-            flex-direction: column;
-            align-items: center;
-            transition: transform 0.2s;
+            padding: 18px 50px;
+            border-radius: 12px;
+            font-weight: bold;
+            font-size: 20px;
+            display: inline-block;
+            box-shadow: 0 8px 20px rgba(242, 201, 76, 0.4);
+            transition: all 0.4s;
+            animation: pulse 2s infinite;
         }
 
-        .btn-apk:hover {
-            transform: scale(1.05);
+        .btn-download:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(242, 201, 76, 0.6);
         }
 
-        .btn-apk small {
-            font-size: 0.7rem;
-            opacity: 0.7;
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(242, 201, 76, 0.7); }
+            70% { box-shadow: 0 0 0 15px rgba(242, 201, 76, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(242, 201, 76, 0); }
         }
 
-        /* Статистика */
-        .online-count {
-            margin: 40px 0;
-            font-size: 1.5rem;
+        .online-counter {
+            margin-top: 40px;
+            font-size: 28px;
         }
 
-        .online-count span {
-            font-weight: 900;
-            color: var(--primary-yellow);
-            font-size: 2rem;
+        .online-counter b {
+            font-size: 48px;
+            color: var(--accent);
         }
 
-        /* Инфо-секции */
-        .section {
-            padding: 50px 20px;
-            max-width: 800px;
+        /* Sections */
+        section {
+            padding: 100px 20px;
+            max-width: 1200px;
             margin: 0 auto;
         }
 
-        .news-card {
-            background: var(--card-bg);
-            padding: 25px;
-            border-radius: 15px;
-            margin-bottom: 20px;
-            border-left: 5px solid var(--primary-yellow);
+        .section-title {
+            font-family: 'Oswald', sans-serif;
+            font-size: clamp(40px, 6vw, 70px);
+            text-transform: uppercase;
+            text-align: center;
+            margin-bottom: 60px;
         }
 
-        /* Футер */
+        /* Features Grid */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 40px;
+        }
+
+        .feature-card {
+            background: var(--bg-secondary);
+            padding: 40px 30px;
+            border-radius: 12px;
+            text-align: center;
+            transition: transform 0.4s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-15px);
+        }
+
+        .feature-card i {
+            font-size: 60px;
+            color: var(--accent);
+            margin-bottom: 20px;
+        }
+
+        .feature-card h3 {
+            font-family: 'Oswald', sans-serif;
+            font-size: 28px;
+            margin-bottom: 15px;
+        }
+
+        /* Gallery */
+        .gallery .swiper {
+            padding: 20px 0;
+        }
+
+        .gallery-slide img {
+            width: 100%;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        /* News */
+        .news-section {
+            background: linear-gradient(135deg, #2b2b45, var(--bg-primary));
+        }
+
+        .news-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .news-card {
+            background: var(--bg-secondary);
+            border-radius: 12px;
+            overflow: hidden;
+            transition: transform 0.4s;
+        }
+
+        .news-card:hover {
+            transform: scale(1.05);
+        }
+
+        .news-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .news-content {
+            padding: 25px;
+        }
+
+        .news-content h3 {
+            font-family: 'Oswald', sans-serif;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+        }
+
+        .news-date {
+            font-size: 13px;
+            opacity: 0.6;
+            margin-top: 15px;
+            display: block;
+        }
+
+        /* Footer */
         footer {
-            background: #121225;
-            padding: 60px 20px;
-            text-align: left;
-            font-size: 0.9rem;
+            background: #11111f;
+            padding: 80px 20px 40px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 50px;
+            max-width: 1200px;
+            margin: 0 auto 60px;
         }
 
         .footer-links a {
-            color: var(--text-white);
-            text-decoration: none;
             display: block;
-            margin-bottom: 10px;
+            margin-bottom: 15px;
             opacity: 0.8;
+            transition: opacity 0.3s;
         }
 
-        .contact-block {
-            margin-top: 30px;
+        .footer-links a:hover {
+            opacity: 1;
+            color: var(--accent);
         }
 
-        .contact-label {
-            color: #888;
-            text-transform: uppercase;
-            font-size: 0.75rem;
-            margin-bottom: 5px;
+        .social-links a {
+            font-size: 24px;
+            margin-right: 20px;
+            opacity: 0.7;
+            transition: 0.3s;
         }
 
-        .contact-value {
-            color: var(--text-white);
-            margin-bottom: 20px;
-            word-break: break-all;
+        .social-links a:hover {
+            opacity: 1;
+            color: var(--accent);
         }
 
-        .legal-info {
-            margin-top: 50px;
-            padding-top: 20px;
+        .legal {
+            text-align: center;
+            padding-top: 40px;
             border-top: 1px solid rgba(255,255,255,0.1);
-            color: #666;
+            font-size: 14px;
+            opacity: 0.7;
         }
 
-        .legal-info b {
-            color: #aaa;
-        }
-
-        hr {
-            border: 0;
-            border-top: 1px solid rgba(255,255,255,0.1);
-            margin: 40px 0;
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
         }
     </style>
 </head>
 <body>
 
+    <header id="header">
+        <nav>
+            <div class="logo">
+                <div class="logo-icon">T</div>
+                <div>
+                    <div style="font-weight:900; letter-spacing:2px;">TRINITY</div>
+                    <div style="font-size:12px; color:var(--accent);">ROLE PLAY MOBILE</div>
+                </div>
+            </div>
+            <div class="nav-links">
+                <a href="#features">Возможности</a>
+                <a href="#gallery">Скриншоты</a>
+                <a href="#news">Новости</a>
+                <a href="#footer">Контакты</a>
+            </div>
+        </nav>
+    </header>
+
     <section class="hero">
-        <div class="logo"><span>T</span> TRINITY</div>
-        <div class="sub-logo">ROLE PLAY MOBILE</div>
-        
-        <h1>Твой мир в телефоне</h1>
-
-        <div class="download-container">
-            <a href="#" class="btn-apk">
-                <small>.APK ANDROID</small>
-                СКАЧАТЬ .APK
-            </a>
-        </div>
-
-        <div class="online-count">
-            👥 <span>16 203</span> сейчас онлайн
+        <h1 data-aos="fade-up">Твой мир<br>в телефоне</h1>
+        <p class="subtitle" data-aos="fade-up" data-aos-delay="200">Огромный открытый город, тысячи игроков и бесконечные возможности</p>
+        <a href="#" class="btn-download" data-aos="zoom-in" data-aos-delay="400">Скачать .APK</a>
+        <div class="online-counter" data-aos="fade-up" data-aos-delay="600">
+            Сейчас онлайн: <b>16 203</b> игроков
         </div>
     </section>
 
-    <section class="section">
-        <h2>НОВОСТИ</h2>
-        
-        <div class="news-card">
-            <h3>😱 TRINITY ONLINE ДОБАВЛЕН В RUSTORE!</h3>
-            <p>Теперь наша игра доступна в официальном магазине мобильных Android-приложений.</p>
-            <small>2024-03-21</small>
-        </div>
-
-        <div class="news-card">
-            <h3>БИТВА БЛОГЕРОВ</h3>
-            <p>Мероприятие уже стартовало! Соревнуйтесь вместе с вашими любимыми авторами.</p>
-            <small>24.07.2025</small>
+    <section id="features">
+        <h2 class="section-title" data-aos="fade-up">Почему Trinity?</h2>
+        <div class="features-grid">
+            <div class="feature-card" data-aos="fade-up" data-aos-delay="100">
+                <i class="fas fa-city"></i>
+                <h3>Огромный мир</h3>
+                <p>Мегаполис с небоскрёбами, пригородами и живописными окрестностями</p>
+            </div>
+            <div class="feature-card" data-aos="fade-up" data-aos-delay="200">
+                <i class="fas fa-car"></i>
+                <h3>Сотни машин</h3>
+                <p>От классических малолитражек до суперкаров и спецтехники</p>
+            </div>
+            <div class="feature-card" data-aos="fade-up" data-aos-delay="300">
+                <i class="fas fa-briefcase"></i>
+                <h3>Работа и бизнес</h3>
+                <p>Десятки профессий, свой бизнес, недвижимость и фракции</p>
+            </div>
+            <div class="feature-card" data-aos="fade-up" data-aos-delay="400">
+                <i class="fas fa-users"></i>
+                <h3>Тысячи игроков</h3>
+                <p>Живой онлайн, ролевые события и общение 24/7</p>
+            </div>
         </div>
     </section>
 
-    <footer>
-        <div class="section" style="padding:0;">
-            <div class="logo" style="font-size: 1.5rem;"><span>T</span> TRINITY</div>
-            <div class="sub-logo" style="font-size: 0.8rem; margin-bottom: 40px;">MOBILE</div>
+    <section class="gallery" id="gallery" style="background:var(--bg-secondary);">
+        <h2 class="section-title" data-aos="fade-up">Скриншоты</h2>
+        <div class="swiper" data-aos="fade-up" data-aos-delay="200">
+            <div class="swiper-wrapper">
+                <div class="swiper-slide gallery-slide">
+                    <img src="https://i.ibb.co/3pXzR8f/car.jpg" alt="Автомобили">
+                </div>
+                <!-- Добавьте свои скриншоты -->
+                <div class="swiper-slide gallery-slide">
+                    <img src="https://i.ibb.co/L6S9D5K/bg-top.jpg" alt="Город">
+                </div>
+                <div class="swiper-slide gallery-slide">
+                    <img src="https://via.placeholder.com/800x450?text=Скриншот+3" alt="Игровой процесс">
+                </div>
+                <div class="swiper-slide gallery-slide">
+                    <img src="https://via.placeholder.com/800x450?text=Скриншот+4" alt="Интерьер">
+                </div>
+            </div>
+            <div class="swiper-pagination"></div>
+            <div class="swiper-button-next"></div>
+            <div class="swiper-button-prev"></div>
+        </div>
+    </section>
 
+    <section id="news" class="news-section">
+        <h2 class="section-title" data-aos="fade-up">Новости</h2>
+        <div class="news-grid">
+            <div class="news-card" data-aos="fade-up" data-aos-delay="100">
+                <img src="https://via.placeholder.com/600x300?text=Rustore" alt="Rustore">
+                <div class="news-content">
+                    <h3>😱 Trinity Online добавлен в RuStore!</h3>
+                    <p>Теперь игра доступна в официальном российском магазине приложений.</p>
+                    <span class="news-date">21 марта 2024</span>
+                </div>
+            </div>
+            <div class="news-card" data-aos="fade-up" data-aos-delay="200">
+                <img src="https://via.placeholder.com/600x300?text=Битва+блогеров" alt="Битва блогеров">
+                <div class="news-content">
+                    <h3>Битва блогеров</h3>
+                    <p>Большое мероприятие уже идёт! Соревнуйтесь с любимыми стримерами.</p>
+                    <span class="news-date">24 июля 2025</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer id="footer">
+        <div class="footer-grid">
+            <div>
+                <div class="logo">
+                    <div class="logo-icon">T</div>
+                    <div>
+                        <div style="font-weight:900;">TRINITY</div>
+                        <div style="font-size:12px; color:var(--accent);">ROLE PLAY MOBILE</div>
+                    </div>
+                </div>
+            </div>
             <div class="footer-links">
-                <a href="#">ПОДДЕРЖКА</a>
-                <a href="#">ПОЛЬЗОВАТЕЛЬСКОЕ СОГЛАШЕНИЕ</a>
-                <a href="#">ПОЛИТИКА КОНФИДЕНЦИАЛЬНОСТИ</a>
-                <a href="#">ПРАВИЛА ОПЛАТЫ</a>
+                <a href="#">Поддержка</a>
+                <a href="#">Пользовательское соглашение</a>
+                <a href="#">Политика конфиденциальности</a>
+                <a href="#">Правила оплаты</a>
             </div>
-
-            <div class="contact-block">
-                <div class="contact-label">Email для связи:</div>
-                <div class="contact-value">golandik2008@gmail.com</div>
-
-                <div class="contact-label">Рекламные интеграции:</div>
-                <div class="contact-value">vk.com/fura.overflame</div>
-
-                <div class="contact-label">Business Development:</div>
-                <div class="contact-value">vk.com/fura.overflame</div>
+            <div>
+                <div style="margin-bottom:20px; opacity:0.7;">Email:</div>
+                <a href="mailto:golandik2008@gmail.com">golandik2008@gmail.com</a>
+                <div style="margin:20px 0; opacity:0.7;">Реклама и интеграции:</div>
+                <a href="https://vk.com/fura.overflame">vk.com/fura.overflame</a>
             </div>
-
-            <div class="legal-info">
-                <h3>ИНФОРМАЦИЯ</h3>
-                <p><b>ИП Тадевосян Гор Севакович</b><br>
-                ИНН 190801492604</p>
+            <div>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-vk"></i></a>
+                    <a href="#"><i class="fab fa-telegram"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                    <a href="#"><i class="fab fa-discord"></i></a>
+                </div>
             </div>
+        </div>
+        <div class="legal">
+            ИП Тадевосян Гор Севакович<br>
+            ИНН 190801492604<br>
+            © 2026 Trinity Role Play Mobile. Все права защищены.
         </div>
     </footer>
 
+    <!-- Scripts -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script>
+        AOS.init({ once: true, duration: 1000 });
+
+        // Header scroll effect
+        window.addEventListener('scroll', () => {
+            document.getElementById('header').classList.toggle('scrolled', window.scrollY > 50);
+        });
+
+        // Swiper
+        const swiper = new Swiper('.swiper', {
+            loop: true,
+            pagination: { el: '.swiper-pagination', clickable: true },
+            navigation: { nextEl: '.swiper-button-next', prevEl: '.swiper-button-prev' },
+            autoplay: { delay: 4000 },
+            slidesPerView: 1,
+            spaceBetween: 30,
+            breakpoints: {
+                768: { slidesPerView: 2 },
+                1024: { slidesPerView: 3 }
+            }
+        });
+    </script>
 </body>
 </html>
